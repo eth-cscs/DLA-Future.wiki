@@ -26,6 +26,10 @@ export DLAF_UMPIRE_DEVICE_MEMORY_POOL_INITIAL_BYTES=$((1 << 34))
 
 Setting `export FI_MR_CACHE_MAX_COUNT=0` may avoid hangs during shutdown.
 
+## Bad performance with HIP versions newer than 5.2.3
+
+Not setting `export FI_MR_CACHE_MAX_COUNT=0` may significantly degrade performance compared to other HIP versions. Setting it restores performance to similar values as with 5.2.3.
+
 ## Hangs during algorithms
 
 MPICH may deadlock on larger input matrices either without warning or explicitly with the following warning:
